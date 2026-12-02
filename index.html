@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebBurner — the short list of free streaming sites that work</title>
+<meta name="description" content="Twenty-five film, series and anime sites worth your time. Ranked by how clean they are, dated, no filler.">
+<link rel="canonical" href="https://webburner.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WebBurner">
+<meta property="og:description" content="Twenty-five free streaming sites worth your time. Ranked, dated, no filler.">
+<meta name="theme-color" content="#04141F" id="themeColor">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2306222F'/%3E%3Cpath%20d='M16%205s-7%207.4-7%2012a7%207%200%200%200%2014%200C23%2012.4%2016%205%2016%205z'%20fill='%234FC3E8'/%3E%3Cellipse%20cx='12.7'%20cy='15'%20rx='2'%20ry='3'%20transform='rotate(-24%2012.7%2015)'%20fill='%23fff'%20opacity='.85'/%3E%3Cpath%20d='M16%205s-7%207.4-7%2012a7%207%200%200%200%2014%200C23%2012.4%2016%205%2016%205z'%20fill='none'%20stroke='%23DFF7FF'%20stroke-width='.8'/%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"WebBurner","short_name":"WebBurner","start_url":".","display":"standalone","background_color":"%2304141F","theme_color":"%2304141F","icons":[{"src":"data:image/svg%2Bxml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20rx=%277%27%20fill=%27%2306222F%27/%3E%3Cpath%20d=%27M16%205s-7%207.4-7%2012a7%207%200%200%200%2014%200C23%2012.4%2016%205%2016%205z%27%20fill=%27%234FC3E8%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
+<script>
+(function(){
+  var t; try{ t=localStorage.getItem("wb-theme"); }catch(e){}
+  document.documentElement.dataset.theme = t || "dark";
+})();
+window.addEventListener("error", function(ev){
+  var b = document.getElementById("jsError");
+  if(!b) return;
+  b.hidden = false;
+  b.textContent = "Script error: " + (ev.message || "unknown") + ". The plain list below still works.";
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --glass:rgba(255,255,255,.8); --glass2:rgba(255,255,255,.93);
+  --ink:#06222F; --ink2:#3D7089; --ink3:#5C8CA3;
+  --accent:#0FB6DC; --ok:#1E9E6A;
+  --head:rgba(5,24,37,.72);
+  --r:12px; --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --glass:rgba(255,255,255,.9); --glass2:rgba(255,255,255,.98);
+  --head:rgba(9,42,62,.78);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{
+  margin:0; background:#04141F; color:#EAF8FF;
+  font:400 16px/1.55 Inter,system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(1150px 620px at 18% -18%, rgba(255,255,255,.16), transparent 68%),
+    radial-gradient(900px 500px at 85% 4%, rgba(120,205,232,.14), transparent 70%),
+    linear-gradient(180deg,
+      #2C7290 0%, #276A87 8%, #22617D 16%, #1D5771 24%, #184D66 33%,
+      #14435B 42%, #10394F 52%, #0C3043 62%, #092738 72%, #072030 82%,
+      #051A27 91%, #04141F 100%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #EAF8FF; outline-offset:3px; border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#06222F;color:#EAF8FF;padding:9px 15px;z-index:99;font-weight:600;border-radius:8px}
+.skip:focus{left:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+#cursor{position:fixed;top:0;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border:1px solid #EAF8FF;border-radius:50%;pointer-events:none;z-index:95;opacity:0;transition:width .18s var(--ease),height .18s var(--ease),margin .18s var(--ease),background .18s,opacity .2s}
+#cursor.on{opacity:.7}
+#cursor.grow{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(255,255,255,.26);border-color:#EAF8FF}
+@media(pointer:fine){body.cursorready,body.cursorready a,body.cursorready button{cursor:none}}
+
+header.top{position:sticky;top:0;z-index:50;background:var(--head);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.14)}
+.bar{display:flex;align-items:center;gap:8px;padding:11px 0}
+.logo{font-family:"Instrument Serif",Georgia,serif;font-size:25px;display:flex;align-items:center;gap:9px;color:#F4FBFF;white-space:nowrap}
+.logo .mark{width:27px;height:27px;flex:0 0 auto;filter:drop-shadow(0 2px 5px rgba(4,20,31,.5));transition:transform .5s var(--ease)}
+.logo .mark svg{width:100%;height:100%;display:block;overflow:visible}
+.logo:hover .mark{transform:translateY(-2px) scale(1.08) rotate(-6deg)}
+.logo b{color:#8FE3F6;font-weight:400}
+#shelfBtn{margin-left:auto}
+.iconbtn{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.24);border-radius:9px;color:rgba(244,251,255,.8);flex:0 0 auto;transition:.18s var(--ease)}
+.iconbtn:hover{color:#fff;border-color:rgba(255,255,255,.55);transform:translateY(-1px)}
+.iconbtn[aria-pressed="true"],.iconbtn[aria-expanded="true"]{color:#0A2A3C;background:#8FE3F6;border-color:#8FE3F6}
+.iconbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn[aria-pressed="true"] svg{fill:currentColor}
+.searchwrap{position:relative;flex:1 1 200px;min-width:0;max-width:400px;margin-left:auto}
+.searchwrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:rgba(244,251,255,.55);fill:none;stroke-width:1.7}
+#q{width:100%;padding:10px 13px 10px 35px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:9px;color:#fff;font-size:14.5px;transition:.18s}
+#q::placeholder{color:rgba(244,251,255,.55)}
+#q:focus{border-color:#8FE3F6;background:rgba(255,255,255,.2)}
+#sort{padding:10px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:9px;color:#fff;font-size:13.5px}
+#sort option{color:#06222F}
+
+.subnav{position:sticky;top:62px;z-index:45;background:rgba(5,24,37,.66);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12)}
+.subnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{position:relative;padding:12px 14px;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:rgba(234,248,255,.58);white-space:nowrap;transition:color .18s}
+.subnav a .n{opacity:.5;margin-left:5px;font-size:11px}
+.subnav a:hover{color:#fff}
+.subnav a::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:#8FE3F6;transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
+.subnav a[aria-current="true"]{color:#fff}
+.subnav a[aria-current="true"]::after{transform:scaleX(1)}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:14px 0}
+.chip{padding:6px 11px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:12.5px;color:#0A2A3C;background:rgba(255,255,255,.5);display:inline-flex;gap:6px;align-items:center;backdrop-filter:blur(6px);transition:.16s var(--ease)}
+.chip:hover{background:rgba(255,255,255,.78);transform:translateY(-1px)}
+.chip .n{font-size:10.5px;opacity:.55}
+.chip.zero{opacity:.45}
+.chip[aria-pressed="true"]{background:#06222F;border-color:#06222F;color:#EAF8FF;font-weight:600}
+#clearBtn{display:none;font-size:12.5px;color:#EAF8FF;padding:6px 4px;border-bottom:1px solid rgba(234,248,255,.5);font-weight:600}
+#clearBtn.show{display:inline-block}
+
+#jsError{border:1px solid rgba(6,34,47,.4);background:rgba(255,255,255,.9);color:#7A2020;padding:10px 12px;border-radius:8px;font-size:13px;margin:16px 0}
+
+.hero{padding:54px 0 30px;max-width:820px;text-shadow:0 1px 18px rgba(3,15,24,.5)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAF8FF;background:rgba(4,20,31,.4);border:1px solid rgba(255,255,255,.26);padding:6px 11px;border-radius:999px;margin-bottom:18px;backdrop-filter:blur(6px);text-shadow:none}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#6FE3AE;animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(111,227,174,.55)}70%{box-shadow:0 0 0 7px rgba(111,227,174,0)}100%{box-shadow:0 0 0 0 rgba(111,227,174,0)}}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(34px,6.6vw,62px);line-height:1.02;margin:0 0 16px;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:#A9ECFA}
+.hero p{margin:0;color:rgba(234,248,255,.86);max-width:54ch;font-size:16px}
+.stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.stat b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1;display:block}
+.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(234,248,255,.62)}
+
+.notice{display:flex;gap:11px;background:rgba(4,20,31,.5);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:13px 15px;margin:0 0 38px;font-size:13.5px;color:rgba(234,248,255,.85);backdrop-filter:blur(8px)}
+.notice svg{width:16px;height:16px;stroke:#8FE3F6;fill:none;stroke-width:1.7;flex:0 0 auto;margin-top:2px}
+.notice b{color:#fff}
+
+section.cat{margin:0 0 56px;scroll-margin-top:104px}
+.cat-head{display:flex;align-items:flex-end;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.28);text-shadow:0 1px 14px rgba(3,15,24,.55)}
+.cat-num{font-family:"Instrument Serif",Georgia,serif;font-size:13px;letter-spacing:.1em;color:#A9ECFA;padding-bottom:5px}
+.cat-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(23px,3.4vw,32px);margin:0;line-height:1;color:#fff}
+.count{margin-left:auto;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(234,248,255,.68);padding-bottom:5px}
+.cat-blurb{margin:12px 0 20px;color:rgba(234,248,255,.8);font-size:14px;max-width:62ch;text-shadow:0 1px 10px rgba(3,15,24,.45)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.tile{position:relative;background:var(--glass);border:1px solid rgba(255,255,255,.6);border-radius:var(--r);overflow:hidden;color:var(--ink);backdrop-filter:blur(10px);transition:transform .28s var(--ease),background .2s,box-shadow .3s,border-color .2s;animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 26ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tile:hover{transform:translateY(-5px);background:var(--glass2);border-color:#fff;box-shadow:0 18px 38px -18px rgba(3,15,24,.65)}
+.tile-link{display:block;padding-bottom:13px}
+.thumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,rgba(15,182,220,.22),rgba(4,20,31,.06));border-bottom:1px solid rgba(6,34,47,.12);overflow:hidden}
+.mono{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(28px,7vw,40px);line-height:1;color:#0A5C78;opacity:.75;transition:transform .4s var(--ease),opacity .3s}
+.tile:hover .mono{transform:scale(1.14) rotate(-3deg);opacity:1}
+.rank{position:absolute;top:8px;left:10px;font-family:"Instrument Serif",Georgia,serif;font-size:12px;color:var(--ink3)}
+.ads{position:absolute;bottom:7px;left:10px;display:flex;gap:2.5px}
+.ads i{width:11px;height:2.5px;border-radius:2px;background:rgba(6,34,47,.2)}
+.ads i.f{background:var(--ok)}
+.ads.bad i.f{background:#E07A3E}
+.body{padding:11px 12px 0}
+.tile h3{margin:0 0 4px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.tile h3 .go{width:12px;height:12px;stroke:#06778F;fill:none;stroke-width:2;opacity:0;transform:translateX(-4px);transition:.24s var(--ease);flex:0 0 auto}
+.tile:hover h3 .go{opacity:1;transform:none}
+.blurb{margin:0 0 9px;font-size:12.2px;color:var(--ink2);line-height:1.45}
+.checked{margin:0 0 9px;font-size:10.5px;color:var(--ink3);display:flex;align-items:center;gap:5px}
+.checked::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ok)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);border:1px solid rgba(6,34,47,.2);border-radius:4px;padding:2px 5px}
+.tag.grey{color:#0A5C78;border-color:rgba(10,92,120,.45)}
+.actions{position:absolute;top:7px;right:7px;display:flex;gap:4px;opacity:0;transform:translateY(-4px);transition:.2s var(--ease)}
+.tile:hover .actions,.tile:focus-within .actions{opacity:1;transform:none}
+@media(hover:none){.actions{opacity:1;transform:none}}
+.actions button{width:27px;height:27px;display:grid;place-items:center;border-radius:6px;background:rgba(6,34,47,.82);border:1px solid rgba(255,255,255,.35);color:#EAF8FF;transition:.15s}
+.actions button:hover{background:#06222F;color:#8FE3F6;transform:scale(1.1)}
+.actions button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.actions button[data-on="1"]{color:#8FE3F6;border-color:#8FE3F6}
+.actions button[data-on="1"] svg{fill:currentColor}
+
+.static{padding:4px 0}
+.static-note{color:rgba(234,248,255,.7);font-size:12.5px;margin:0 0 10px}
+.static h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:19px;margin:26px 0 9px;color:#fff}
+.static ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:5px}
+.static a{display:block;padding:7px 10px;border:1px solid rgba(255,255,255,.3);border-radius:6px;font-size:13px;color:#EAF8FF;background:rgba(4,20,31,.32)}
+.static a:hover{background:rgba(4,20,31,.6)}
+
+#empty{display:none;padding:48px 0}
+#empty.show{display:block}
+#empty h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 6px}
+#empty p{color:rgba(234,248,255,.78);margin:0 0 24px}
+.suggest{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:660px}
+.shelfbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}
+.shelfbar button{border:1px solid rgba(255,255,255,.38);border-radius:8px;padding:7px 12px;font-size:12.5px;color:#EAF8FF;background:rgba(4,20,31,.35)}
+.shelfbar button:hover{background:rgba(4,20,31,.65)}
+
+.panel{background:rgba(4,20,31,.58);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:20px;margin:0 0 24px;color:rgba(234,248,255,.85);backdrop-filter:blur(8px)}
+.panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:21px;margin:0 0 8px;color:#fff}
+.panel p{margin:0;font-size:13.5px;max-width:74ch}
+.deadlist{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.dead{font-size:11.5px;color:rgba(234,248,255,.52);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 7px;text-decoration:line-through}
+
+footer{border-top:1px solid rgba(255,255,255,.18);padding:30px 0 60px;color:rgba(234,248,255,.7);font-size:13px}
+footer h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:18px;color:#fff;margin:0 0 7px}
+footer .col{margin-bottom:20px}
+footer p{margin:0 0 9px;max-width:64ch}
+footer a.mail{color:#8FE3F6;border-bottom:1px solid rgba(143,227,246,.5)}
+
+#palette{position:fixed;inset:0;z-index:80;background:rgba(3,15,24,.6);backdrop-filter:blur(3px);display:none;padding:12vh 16px 16px}
+#palette.show{display:block;animation:fade .16s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pal{max-width:560px;margin:0 auto;background:var(--glass2);border:1px solid #fff;border-radius:12px;overflow:hidden;color:var(--ink);box-shadow:0 30px 70px -30px rgba(3,15,24,.85);animation:pop .22s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+.pal input{width:100%;padding:15px 17px;background:none;border:0;border-bottom:1px solid rgba(6,34,47,.15);color:var(--ink);font-size:15px}
+.pal input:focus{outline:none}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
+.pal li a{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:6px;font-size:14px}
+.pal li a:hover,.pal li a.sel{background:rgba(15,182,220,.16)}
+.pal li span{color:var(--ink3);font-size:11.5px}
+.pal .none{padding:13px;color:var(--ink2);font-size:14px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,14px);background:#06222F;color:#EAF8FF;font-weight:600;font-size:13px;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s var(--ease);z-index:90;border:1px solid rgba(255,255,255,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:640px){
+  .hero{padding:34px 0 24px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  #sort{display:none}
+  .subnav{top:59px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="cursor" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#" id="homeLink">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <defs>
+              <linearGradient id="wbBody" x1="9" y1="4" x2="25" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#D6F7FF"/><stop offset=".28" stop-color="#7BD8F0"/>
+                <stop offset=".62" stop-color="#2A93BC"/><stop offset="1" stop-color="#083E57"/>
+              </linearGradient>
+              <radialGradient id="wbCore" cx="13.5" cy="19.5" r="11" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#F4FDFF" stop-opacity=".75"/>
+                <stop offset=".55" stop-color="#A9ECFA" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#06222F" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="wbRim" x1="7" y1="6" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+                <stop offset=".45" stop-color="#BFF4FF" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#04141F" stop-opacity=".6"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 3.4s-8.3 8.7-8.3 14.2a8.3 8.3 0 0016.6 0C24.3 12.1 16 3.4 16 3.4z" fill="url(#wbBody)"/>
+            <path d="M16 3.4s-8.3 8.7-8.3 14.2a8.3 8.3 0 0016.6 0C24.3 12.1 16 3.4 16 3.4z" fill="url(#wbCore)"/>
+            <ellipse cx="16" cy="25.9" rx="5.4" ry="2" fill="#04141F" opacity=".3"/>
+            <path d="M19.1 21.2a4.6 4.6 0 01-3.4 4.4" stroke="#EAFBFF" stroke-opacity=".6" stroke-width=".8" fill="none" stroke-linecap="round"/>
+            <ellipse cx="12.4" cy="14.2" rx="2.5" ry="3.7" transform="rotate(-24 12.4 14.2)" fill="#fff" opacity=".82"/>
+            <ellipse cx="13.7" cy="16" rx="1.05" ry="1.7" transform="rotate(-24 13.7 16)" fill="#fff" opacity=".5"/>
+            <circle cx="11" cy="11.6" r="1.05" fill="#fff" opacity=".92"/>
+            <circle cx="18.9" cy="9.6" r=".6" fill="#EAFBFF" opacity=".55"/>
+            <path d="M16 3.4s-8.3 8.7-8.3 14.2a8.3 8.3 0 0016.6 0C24.3 12.1 16 3.4 16 3.4z" fill="none" stroke="url(#wbRim)" stroke-width=".9"/>
+          </svg>
+        </span>Web<b>Burner</b>
+      </a>
+      <button class="iconbtn" id="shelfBtn" aria-label="Open My Shelf" aria-pressed="false" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      </button>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch to light mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+      <button class="iconbtn" id="paletteBtn" aria-label="Open command palette" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h8"/></svg>
+      </button>
+      <div class="searchwrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search sites and tags   /" aria-label="Search sites" autocomplete="off">
+      </div>
+      <select id="sort" aria-label="Sort results">
+        <option value="curated">Ranked</option>
+        <option value="az">A–Z</option>
+        <option value="new">Newest check</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Sections"><div class="wrap" id="subnav"></div></nav>
+
+<main id="main" class="wrap">
+  <div class="filters" id="filters" role="group" aria-label="Filter by tag">
+    <button id="clearBtn" type="button">Clear all</button>
+  </div>
+
+  <div class="hero" id="hero">
+    <span class="eyebrow"><span class="dot"></span>25 sites, re-checked daily</span>
+    <h1>The short list. <em>Nothing else.</em></h1>
+    <p>Only sites that play video on the first tap, without an account and without burying the player in pop-ups. Ranked by how clean they actually are — best at the top.</p>
+    <div class="stats">
+      <div class="stat"><b>25</b><span>live sites</span></div>
+      <div class="stat"><b>5</b><span>with no ads</span></div>
+      <div class="stat"><b>0</b><span>accounts needed</span></div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+    <div><b>Still run an ad-blocker.</b> uBlock Origin on desktop, Brave on mobile. It's the difference between these sites feeling premium and feeling like a car boot sale.</div>
+  </div>
+
+  <div id="jsError" hidden></div>
+  <p class="sr" role="status" aria-live="polite" id="status"></p>
+
+  <div id="views">
+    <div class="static">
+      <p class="static-note">Plain list. Search, filters and the shelf switch on with JavaScript.</p>
+      <h2>Movies and TV</h2>
+      <ul>
+        <li><a href="https://cinejoy.pk" target="_blank" rel="noopener">Cinejoy</a></li>
+        <li><a href="https://sflix.ws" target="_blank" rel="noopener">Sflix</a></li>
+        <li><a href="https://watched.cx" target="_blank" rel="noopener">Watched</a></li>
+        <li><a href="https://hexa.watch" target="_blank" rel="noopener">Hexa</a></li>
+        <li><a href="https://yflix.ws" target="_blank" rel="noopener">Yflix</a></li>
+        <li><a href="https://flixhq.to" target="_blank" rel="noopener">FlixHQ</a></li>
+        <li><a href="https://nexa.mov" target="_blank" rel="noopener">Nexa</a></li>
+        <li><a href="https://fprime.at" target="_blank" rel="noopener">Fprime</a></li>
+        <li><a href="https://reelix.ac" target="_blank" rel="noopener">Reelix</a></li>
+        <li><a href="https://moviepal.cc" target="_blank" rel="noopener">MoviePal</a></li>
+        <li><a href="https://cinebros.net" target="_blank" rel="noopener">CineBros</a></li>
+        <li><a href="https://ytsflix.com" target="_blank" rel="noopener">YTSFlix</a></li>
+        <li><a href="https://cinezone.to" target="_blank" rel="noopener">Cinezone</a></li>
+        <li><a href="https://movieorca.bz" target="_blank" rel="noopener">MovieOrca</a></li>
+        <li><a href="https://allflix.org" target="_blank" rel="noopener">AllFlix</a></li>
+        <li><a href="https://ridomovie.to" target="_blank" rel="noopener">RidoMovies</a></li>
+        <li><a href="https://hydrahd.info" target="_blank" rel="noopener">HydraHD</a></li>
+        <li><a href="https://redflix.ac" target="_blank" rel="noopener">Redflix</a></li>
+        <li><a href="https://vexo.surf" target="_blank" rel="noopener">Vexo</a></li>
+      </ul>
+      <h2>Anime</h2>
+      <ul>
+        <li><a href="https://miruro.tv" target="_blank" rel="noopener">Miruro</a></li>
+        <li><a href="https://reanime.to" target="_blank" rel="noopener">Re:Anime</a></li>
+        <li><a href="https://anikoto.to" target="_blank" rel="noopener">Anikoto</a></li>
+        <li><a href="https://animekai.be" target="_blank" rel="noopener">AnimeKai</a></li>
+        <li><a href="https://anizone.to" target="_blank" rel="noopener">AniZone</a></li>
+        <li><a href="https://animeheaven.me" target="_blank" rel="noopener">AnimeHeaven</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="empty">
+    <h2 id="emptyTitle">Nothing matches that.</h2>
+    <p id="emptySub">Try one of these instead.</p>
+    <div class="suggest" id="suggest"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Recently dead — don't waste the tap</h2>
+    <p>Every "best free streaming sites" article from 2024–25 still recommends these. A few domains resolve, but only as redirect shells or parked pages.</p>
+    <div class="deadlist">
+      <span class="dead">HiAnime</span><span class="dead">AniWatch</span>
+      <span class="dead">Zoro</span><span class="dead">9anime</span><span class="dead">Cineby</span>
+      <span class="dead">FMovies</span><span class="dead">MyFlixer</span><span class="dead">HDToday</span>
+      <span class="dead">Soap2Day</span><span class="dead">Cineshine</span><span class="dead">SolarMovie</span>
+      <span class="dead">Putlocker</span><span class="dead">Crackle</span><span class="dead">Freevee</span>
+    </div>
+    <p style="margin-top:12px">AnimeKai has left this list — it's back on a <b>.be</b> domain and sits in the anime section. Anime domains rotate every few months after takedowns; if a tile stops loading, use that site's next domain rather than an old bookmark.</p>
+  </div>
+
+  <footer>
+    <div class="col">
+      <h2>How this works</h2>
+      <p>WebBurner is a discovery layer. No video passes through here — we keep a short list and you tap a link. That's why nothing buffers, nothing needs an account, and there's no subscription.</p>
+      <p>Each tile carries the date it was last opened and confirmed playing. Anything older than about six weeks should be treated as suspect, and gets pulled rather than left up.</p>
+    </div>
+    <div class="col">
+      <h2>Legal</h2>
+      <p>These sites host files they don't own, which is a grey area most countries quietly tolerate. Trademarks belong to their owners. Domains rotate — <a class="mail" href="mailto:dead@webburner.dev?subject=Dead%20link">tell me when a tile dies</a>.</p>
+    </div>
+    <p style="margin-top:22px;opacity:.65">No accounts. No tracking. Your shelf lives in this browser only.</p>
+  </footer>
+</main>
+
+<div id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal">
+    <input id="pq" type="text" placeholder="Jump to a site…" aria-label="Jump to a site" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="presults" autocomplete="off">
+    <ul id="presults" role="listbox" aria-label="Sites"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+var DATA = [
+{s:"movies",n:"Cinejoy",u:"https://cinejoy.pk",t:["free","grey","no-account","no-ads"],a:0,b:"The benchmark. Nothing between you and the player.",p:1000,c:"2026-12-02"},
+{s:"movies",n:"Sflix",u:"https://sflix.ws",t:["free","grey","no-account","no-ads"],a:0,b:"No ads, cast support, watch history. Rebuilt this year.",p:980,c:"2026-12-02"},
+{s:"movies",n:"Watched",u:"https://watched.cx",t:["free","grey","no-account","no-ads"],a:0,b:"Films, series and live TV. Genuinely ad-free.",p:965,c:"2026-12-01"},
+{s:"movies",n:"Hexa",u:"https://hexa.watch",t:["free","grey","no-account","ads"],a:1,b:"Modern player, fast servers, near-zero clutter. Streaming-focused UI.",p:950,c:"2026-12-02"},
+{s:"movies",n:"Yflix",u:"https://yflix.ws",t:["free","grey","no-account","ads"],a:1,b:"YTS-backed film catalog with series too. Light ads, fast host.",p:940,c:"2026-12-01"},
+{s:"movies",n:"FlixHQ",u:"https://flixhq.to",t:["free","grey","no-account","ads"],a:1,b:"Years of uptime and one of the deepest catalogs anywhere. Dub and sub too.",p:935,c:"2026-12-01"},
+{s:"movies",n:"Nexa",u:"https://nexa.mov",t:["free","grey","no-account","ads"],a:1,b:"Fast, sparse ads, quick host switching when a stream dies.",p:915,c:"2026-11-30"},
+{s:"movies",n:"Fprime",u:"https://fprime.at",t:["free","grey","no-account","ads"],a:1,b:"Light ad load, good on mobile. Solid fallback.",p:905,c:"2026-11-29"},
+{s:"movies",n:"Reelix",u:"https://reelix.ac",t:["free","grey","no-account","ads"],a:1,b:"Reliable uptime. Keep as a second or third choice.",p:895,c:"2026-11-28"},
+{s:"movies",n:"MoviePal",u:"https://moviepal.cc",t:["free","grey","no-account","ads"],a:1,b:"No account needed, straightforward catalog, tidy player.",p:880,c:"2026-11-27"},
+{s:"movies",n:"CineBros",u:"https://cinebros.net",t:["free","grey","no-account","ads"],a:1,b:"Films and series in one index. Multi-server playback.",p:860,c:"2026-11-26"},
+{s:"movies",n:"YTSFlix",u:"https://ytsflix.com",t:["free","grey","no-account","ads"],a:1,b:"YTS-backed catalog, so quality is consistent. Series too.",p:845,c:"2026-11-25"},
+{s:"movies",n:"Cinezone",u:"https://cinezone.to",t:["free","grey","no-account","ads"],a:2,b:"Old and stubborn. Still standing when newer sites fold.",p:830,c:"2026-11-23"},
+{s:"movies",n:"MovieOrca",u:"https://movieorca.bz",t:["free","grey","no-account","ads"],a:2,b:"High-volume catalog, current releases. Mirror-dependent.",p:800,c:"2026-11-24"},
+{s:"movies",n:"AllFlix",u:"https://allflix.org",t:["free","grey","no-account","ads"],a:2,b:"Wide library, pop-ups. Blocker strongly advised.",p:770,c:"2026-11-22"},
+{s:"movies",n:"RidoMovies",u:"https://ridomovie.to",t:["free","grey","no-account","ads"],a:2,b:"Trending-first layout, fast indexing of new releases.",p:745,c:"2026-11-20"},
+{s:"movies",n:"HydraHD",u:"https://hydrahd.info",t:["free","grey","no-account","ads"],a:2,b:"Quality selector up to 1080p. Ads sit on the player.",p:715,c:"2026-11-18"},
+{s:"movies",n:"Redflix",u:"https://redflix.ac",t:["free","grey","no-account","ads"],a:2,b:"Films and series with server switching built in.",p:685,c:"2026-11-16"},
+{s:"movies",n:"Vexo",u:"https://vexo.surf",t:["free","grey","no-account","ads"],a:2,b:"Lightweight, mobile-friendly. Use when the others fail.",p:655,c:"2026-11-14"},
+{s:"anime",n:"Miruro",u:"https://miruro.tv",t:["free","grey","no-account","no-ads","anime"],a:0,b:"The one people landed on after the shutdown. 10k titles, simulcast, no ads.",p:990,c:"2026-12-02"},
+{s:"anime",n:"Re:Anime",u:"https://reanime.to",t:["free","grey","no-account","no-ads","anime"],a:0,b:"Daily new episodes, seasonal charts, no ads. Best UI in the category.",p:970,c:"2026-12-01"},
+{s:"anime",n:"Anikoto",u:"https://anikoto.to",t:["free","grey","no-account","ads","anime"],a:1,b:"Huge current-season catalog with dub. Aggressive popups, needs a blocker.",p:945,c:"2026-12-01"},
+{s:"anime",n:"AnimeKai",u:"https://animekai.be",t:["free","grey","no-account","ads","anime"],a:1,b:"Back from the dead on a .be domain. Big library, sub and dub, familiar layout.",p:930,c:"2026-12-02"},
+{s:"anime",n:"AniZone",u:"https://anizone.to",t:["free","grey","no-account","ads","anime"],a:1,b:"Long-standing index with a clean grid. Dub and sub, steady uptime.",p:870,c:"2026-11-29"},
+{s:"anime",n:"AnimeHeaven",u:"https://animeheaven.me",t:["free","grey","no-account","ads","anime"],a:1,b:"Veteran site, minimal clutter, big archive. Been up for years.",p:860,c:"2026-11-27"}
+];
+
+var SECTIONS = {
+  movies:{t:"Movies and TV",b:"Current releases and full catalogs, ranked by how clean the site actually is. No-ads first.",rank:1,num:"01"},
+  anime:{t:"Anime",b:"Where the HiAnime and AniWatch crowd went. Airing series, sub and dub, ranked the same way.",rank:2,num:"02"}
+};
+var TAGS = ["free","no-account","no-ads","ads","grey","anime"];
+var LABEL = function(t){ return t.replace(/-/g," "); };
+var ADTEXT = ["no ads","light ads","heavy ads"];
+
+DATA.forEach(function(d,i){ d.id = i; d.rank = DATA.filter(function(x){ return x.s === d.s && DATA.indexOf(x) < i; }).length + 1; });
+
+function readStore(k, fb){ try{ var v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); }catch(e){ return fb; } }
+function writeStore(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+var shelf = readStore("wb-shelf", []);
+if(!Array.isArray(shelf)) shelf = [];
+shelf = uniq(shelf.filter(function(i){ return DATA[i]; }).map(Number));
+function uniq(a){ var o=[],i; for(i=0;i<a.length;i++){ if(o.indexOf(a[i])<0) o.push(a[i]); } return o; }
+function onShelf(id){ return shelf.indexOf(id) >= 0; }
+function toggleShelf(id){
+  var has = onShelf(id);
+  shelf = has ? shelf.filter(function(x){ return x !== id; }) : shelf.concat([id]);
+  writeStore("wb-shelf", shelf);
+  return !has;
+}
+
+function $(s){ return document.querySelector(s); }
+var views=$("#views"), q=$("#q"), sortSel=$("#sort"), filters=$("#filters"),
+    empty=$("#empty"), emptyTitle=$("#emptyTitle"), emptySub=$("#emptySub"),
+    suggest=$("#suggest"), statusEl=$("#status"), clearBtn=$("#clearBtn"),
+    hero=$("#hero"), toastEl=$("#toast"), themeColor=$("#themeColor"), subnav=$("#subnav");
+
+var active = [], shelfMode = false, term = "", suggestPool = null;
+
+var themeBtn = $("#themeBtn");
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  var dark = t === "dark";
+  themeColor.setAttribute("content", dark ? "#04141F" : "#2C7290");
+  themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  themeBtn.setAttribute("aria-pressed", String(!dark));
+}
+applyTheme(document.documentElement.dataset.theme || "dark");
+themeBtn.addEventListener("click", function(){
+  var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try{ localStorage.setItem("wb-theme", next); }catch(e){}
+});
+
+if(matchMedia("(pointer:fine)").matches){
+  var ring = $("#cursor"), rx = 0, ry = 0, cx = 0, cy = 0, ringOn = false, raf = 0;
+  document.body.classList.add("cursorready");
+  function tick(){
+    cx += (rx - cx) * 0.35; cy += (ry - cy) * 0.35;
+    ring.style.transform = "translate(" + cx + "px," + cy + "px)";
+    raf = (Math.abs(rx-cx) > .4 || Math.abs(ry-cy) > .4) ? requestAnimationFrame(tick) : 0;
+  }
+  document.addEventListener("mousemove", function(e){
+    rx = e.clientX; ry = e.clientY;
+    if(!ringOn){ ringOn = true; ring.classList.add("on"); }
+    if(!raf) raf = requestAnimationFrame(tick);
+  }, {passive:true});
+  document.addEventListener("mouseover", function(e){
+    ring.classList.toggle("grow", !!e.target.closest("a,button,select,input,.tile,.chip"));
+  });
+  document.addEventListener("mouseleave", function(){ ring.classList.remove("on"); ringOn = false; });
+}
+
+TAGS.forEach(function(t){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.dataset.tag = t;
+  b.setAttribute("aria-pressed","false");
+  b.innerHTML = '<span>' + LABEL(t) + '</span><span class="n" aria-hidden="true">0</span>';
+  b.addEventListener("click", function(){
+    var i = active.indexOf(t);
+    if(i < 0){ active.push(t); } else { active.splice(i,1); }
+    b.setAttribute("aria-pressed", String(active.indexOf(t) >= 0));
+    syncClear(); render();
+  });
+  filters.appendChild(b);
+});
+clearBtn.addEventListener("click", function(){
+  active = []; q.value = ""; term = "";
+  document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+  syncClear(); render(); q.focus();
+});
+function syncClear(){ clearBtn.classList.toggle("show", active.length > 0 || term.length > 0); }
+
+var debounce;
+q.addEventListener("input", function(){
+  clearTimeout(debounce);
+  debounce = setTimeout(function(){
+    term = q.value.trim().toLowerCase();
+    suggestPool = null; syncClear(); render();
+  }, 140);
+});
+sortSel.addEventListener("change", render);
+
+$("#shelfBtn").addEventListener("click", function(e){
+  shelfMode = !shelfMode;
+  e.currentTarget.setAttribute("aria-pressed", String(shelfMode));
+  e.currentTarget.setAttribute("aria-expanded", String(shelfMode));
+  e.currentTarget.setAttribute("aria-label", shelfMode ? "Close My Shelf" : "Open My Shelf");
+  hero.hidden = shelfMode;
+  suggestPool = null; render();
+});
+
+$("#homeLink").addEventListener("click", function(e){
+  e.preventDefault();
+  shelfMode = false;
+  $("#shelfBtn").setAttribute("aria-pressed","false");
+  $("#shelfBtn").setAttribute("aria-expanded","false");
+  $("#shelfBtn").setAttribute("aria-label","Open My Shelf");
+  hero.hidden = false;
+  q.value = ""; term = ""; active = [];
+  document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+  syncClear(); suggestPool = null; render();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+function hay(d){ return (d.n + " " + d.b + " " + SECTIONS[d.s].t + " " + d.t.join(" ")).toLowerCase(); }
+function matches(d){
+  var i;
+  if(shelfMode && !onShelf(d.id)) return false;
+  if(active.length){ for(i=0;i<active.length;i++){ if(d.t.indexOf(active[i]) < 0) return false; } }
+  if(term && hay(d).indexOf(term) < 0) return false;
+  return true;
+}
+function dateVal(d){ return Date.parse(d.c) || 0; }
+function sortRows(rows){
+  var m = sortSel.value;
+  if(m === "az") return rows.sort(function(a,b){ return a.n.localeCompare(b.n); });
+  if(m === "new") return rows.sort(function(a,b){ return dateVal(b) - dateVal(a); });
+  return rows.sort(function(a,b){ return a.rank - b.rank; });
+}
+
+function monogram(name){
+  var w = name.replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/).filter(Boolean);
+  if(w.length > 1) return (w[0].charAt(0) + w[1].charAt(0)).toUpperCase();
+  return name.replace(/[^A-Za-z0-9]/g,"").slice(0,2).toUpperCase() || "?";
+}
+function fmtDate(iso){
+  return new Date(iso + "T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"});
+}
+function adsMeter(a){
+  var bars = "";
+  for(var i=0;i<3;i++){ bars += '<i class="' + (i <= a ? "f" : "") + '"></i>'; }
+  return '<span class="ads ' + (a === 2 ? "bad" : "") + '" title="' + ADTEXT[a] + '" aria-label="' + ADTEXT[a] + '">' + bars + '</span>';
+}
+function tile(d, i){
+  var on = onShelf(d.id);
+  return '<article class="tile" style="--i:' + (i % 14) + '">'
+    + '<a class="tile-link" href="' + d.u + '" target="_blank" rel="noopener">'
+    + '<div class="thumb"><span class="rank">' + String(d.rank).padStart(2,"0") + '</span>'
+    + '<span class="mono" aria-hidden="true">' + monogram(d.n) + '</span>' + adsMeter(d.a) + '</div>'
+    + '<div class="body"><h3>' + d.n + '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></h3>'
+    + '<p class="blurb">' + d.b + '</p>'
+    + '<p class="checked">checked ' + fmtDate(d.c) + '</p>'
+    + '<div class="tags">' + d.t.map(function(t){ return '<span class="tag' + (t === "grey" ? " grey" : "") + '">' + LABEL(t) + '</span>'; }).join("") + '</div>'
+    + '</div></a>'
+    + '<div class="actions">'
+    + '<button type="button" data-fav="' + d.id + '" data-on="' + (on ? 1 : 0) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove" : "Add") + ' ' + d.n + ' ' + (on ? "from" : "to") + ' shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>'
+    + '<button type="button" data-copy="' + d.id + '" aria-label="Copy link to ' + d.n + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button>'
+    + '<button type="button" data-share="' + d.id + '" aria-label="Share ' + d.n + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M4 14v5a1 1 0 001 1h14a1 1 0 001-1v-5"/></svg></button>'
+    + '</div></article>';
+}
+
+function updateCounts(){
+  document.querySelectorAll(".chip").forEach(function(c){
+    var t = c.dataset.tag;
+    var n = DATA.filter(function(d){
+      if(shelfMode && !onShelf(d.id)) return false;
+      if(term && hay(d).indexOf(term) < 0) return false;
+      return d.t.indexOf(t) >= 0;
+    }).length;
+    c.querySelector(".n").textContent = n;
+    c.classList.toggle("zero", n === 0);
+  });
+}
+
+function buildNav(){
+  subnav.innerHTML = Object.keys(SECTIONS).sort(function(a,b){ return SECTIONS[a].rank - SECTIONS[b].rank; })
+    .map(function(k){
+      var n = DATA.filter(function(d){ return d.s === k; }).length;
+      return '<a href="#cat-' + k + '" data-nav="' + k + '">' + SECTIONS[k].t + '<span class="n">' + n + '</span></a>';
+    }).join("");
+}
+
+function render(){
+  var list = DATA.filter(matches);
+  updateCounts();
+  statusEl.textContent = list.length ? list.length + (list.length === 1 ? " site" : " sites") : "No matches";
+
+  if(!list.length){
+    views.innerHTML = "";
+    empty.classList.add("show");
+    emptyTitle.textContent = shelfMode ? "Your shelf is empty." : "Nothing matches that.";
+    emptySub.textContent = shelfMode ? "Tap the bookmark on any tile to keep it here." : "Try one of these instead.";
+    if(!suggestPool){ suggestPool = DATA.slice().sort(function(){ return Math.random() - 0.5; }).slice(0,3); }
+    suggest.innerHTML = suggestPool.map(function(d,i){ return tile(d,i); }).join("");
+    return;
+  }
+  empty.classList.remove("show");
+
+  if(shelfMode){
+    var rows = sortRows(list.slice());
+    views.innerHTML = '<section class="cat">'
+      + '<div class="cat-head"><span class="cat-num">SAVED</span><h2>My Shelf</h2><span class="count">' + rows.length + ' saved</span></div>'
+      + '<p class="cat-blurb">Kept in this browser only. No account, nothing leaves the device.</p>'
+      + '<div class="shelfbar"><button type="button" id="exportBtn">Copy shelf as JSON</button><button type="button" id="importBtn">Restore from clipboard</button></div>'
+      + '<div class="grid">' + rows.map(function(d,i){ return tile(d,i); }).join("") + '</div></section>';
+    $("#exportBtn").addEventListener("click", exportShelf);
+    $("#importBtn").addEventListener("click", importShelf);
+    return;
+  }
+
+  views.innerHTML = Object.keys(SECTIONS)
+    .sort(function(a,b){ return SECTIONS[a].rank - SECTIONS[b].rank; })
+    .map(function(key){
+      var rows = sortRows(list.filter(function(d){ return d.s === key; }));
+      if(!rows.length) return "";
+      return '<section class="cat" id="cat-' + key + '">'
+        + '<div class="cat-head"><span class="cat-num">' + SECTIONS[key].num + '</span><h2>' + SECTIONS[key].t + '</h2><span class="count">' + rows.length + ' sites</span></div>'
+        + '<p class="cat-blurb">' + SECTIONS[key].b + '</p>'
+        + '<div class="grid">' + rows.map(function(d,i){ return tile(d,i); }).join("") + '</div></section>';
+    }).join("");
+}
+
+var spy;
+function observeSections(){
+  if(spy) spy.disconnect();
+  var links = [].slice.call(subnav.querySelectorAll("a"));
+  if(!links.length || !("IntersectionObserver" in window)) return;
+  spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var key = en.target.id.replace("cat-","");
+      links.forEach(function(l){ l.setAttribute("aria-current", String(l.dataset.nav === key)); });
+    });
+  }, {rootMargin:"-110px 0px -55% 0px", threshold:0});
+  document.querySelectorAll("section.cat[id]").forEach(function(s){ spy.observe(s); });
+}
+
+function handleActions(root){
+  root.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-fav],[data-copy],[data-share]");
+    if(!btn) return;
+    e.preventDefault();
+
+    if(btn.dataset.fav !== undefined){
+      var id = Number(btn.dataset.fav);
+      var added = toggleShelf(id);
+      toast(added ? "Saved to shelf" : "Removed from shelf");
+      if(shelfMode || empty.classList.contains("show")){
+        render();
+        var again = document.querySelector('[data-fav="' + id + '"]');
+        if(again) again.focus();
+      } else {
+        btn.dataset.on = added ? "1" : "0";
+        btn.setAttribute("aria-pressed", String(added));
+        btn.setAttribute("aria-label", (added ? "Remove " : "Add ") + DATA[id].n + (added ? " from shelf" : " to shelf"));
+        updateCounts();
+      }
+      return;
+    }
+    var raw = btn.dataset.copy !== undefined ? btn.dataset.copy : btn.dataset.share;
+    var d = DATA[Number(raw)];
+    if(btn.dataset.copy !== undefined){ copy(d.u); return; }
+    if(navigator.share){ navigator.share({title:d.n, url:d.u}).catch(function(){}); } else { copy(d.u); }
+  });
+}
+function copy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast("Link copied"); }, function(){ toast("Copy failed"); });
+  } else { toast("Copy failed"); }
+}
+handleActions(views);
+handleActions(suggest);
+
+function exportShelf(){
+  if(!shelf.length){ toast("Shelf is empty"); return; }
+  if(!navigator.clipboard || !navigator.clipboard.writeText){ toast("Copy failed"); return; }
+  navigator.clipboard.writeText(JSON.stringify(shelf)).then(function(){ toast(shelf.length + " saved to clipboard"); }, function(){ toast("Copy failed"); });
+}
+function importShelf(){
+  if(!navigator.clipboard || !navigator.clipboard.readText){ toast("Clipboard unavailable"); return; }
+  navigator.clipboard.readText().then(function(raw){
+    var ids;
+    try{
+      var parsed = JSON.parse(raw);
+      if(!Array.isArray(parsed)) throw 0;
+      ids = uniq(parsed.filter(function(i){ return DATA[i]; }).map(Number));
+      if(!ids.length) throw 0;
+    }catch(e){ toast("Nothing valid on the clipboard"); return; }
+    var replace = true;
+    if(shelf.length) replace = confirm("Replace your " + shelf.length + " saved site(s) with " + ids.length + " from the clipboard?\n\nCancel merges the two lists instead.");
+    shelf = replace ? ids : uniq(shelf.concat(ids));
+    writeStore("wb-shelf", shelf);
+    toast("Restored " + ids.length);
+    render();
+  }, function(){ toast("Clipboard unavailable"); });
+}
+
+var toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1600);
+}
+
+var palette = $("#palette"), pq = $("#pq"), presults = $("#presults"), paletteBtn = $("#paletteBtn"), lastFocus = null;
+
+function paletteHits(){
+  var v = pq.value.trim().toLowerCase();
+  return DATA.filter(function(d){
+    return !v || d.n.toLowerCase().indexOf(v) >= 0 || SECTIONS[d.s].t.toLowerCase().indexOf(v) >= 0 || hay(d).indexOf(v) >= 0;
+  }).slice(0,7);
+}
+function moveSel(items, next){
+  items.forEach(function(a){ a.classList.remove("sel"); a.setAttribute("aria-selected","false"); });
+  if(!next){ pq.removeAttribute("aria-activedescendant"); return; }
+  next.classList.add("sel"); next.setAttribute("aria-selected","true");
+  next.scrollIntoView({block:"nearest"});
+  pq.setAttribute("aria-activedescendant", next.id);
+}
+function paintPalette(){
+  var hits = paletteHits();
+  presults.innerHTML = hits.length
+    ? hits.map(function(d){
+        return '<li role="presentation"><a id="pal-' + d.id + '" href="' + d.u + '" target="_blank" rel="noopener" role="option" aria-selected="false">' + d.n + '<span>' + SECTIONS[d.s].t + '</span></a></li>';
+      }).join("")
+    : '<li class="none" role="presentation">No match</li>';
+  moveSel([], presults.querySelector("a"));
+}
+function openPalette(){
+  lastFocus = document.activeElement;
+  palette.classList.add("show");
+  document.body.style.overflow = "hidden";
+  paletteBtn.setAttribute("aria-expanded","true");
+  pq.value = ""; paintPalette(); pq.focus();
+}
+function closePalette(){
+  palette.classList.remove("show");
+  document.body.style.overflow = "";
+  paletteBtn.setAttribute("aria-expanded","false");
+  pq.removeAttribute("aria-activedescendant");
+  if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
+}
+paletteBtn.addEventListener("click", openPalette);
+palette.addEventListener("click", function(e){ if(e.target === palette) closePalette(); });
+pq.addEventListener("input", paintPalette);
+pq.addEventListener("keydown", function(e){
+  var items = [].slice.call(presults.querySelectorAll("a")), i = -1, k;
+  for(k=0;k<items.length;k++){ if(items[k].classList.contains("sel")){ i = k; break; } }
+  if(e.key === "ArrowDown"){ e.preventDefault(); if(items.length) moveSel(items, items[(i+1) % items.length]); }
+  if(e.key === "ArrowUp"){ e.preventDefault(); if(items.length) moveSel(items, items[(i-1+items.length) % items.length]); }
+  if(e.key === "Enter"){ e.preventDefault(); if(items.length) items[i < 0 ? 0 : i].click(); }
+});
+document.addEventListener("keydown", function(e){
+  var open = palette.classList.contains("show");
+  if(e.key === "/" && !open && document.activeElement !== q){ e.preventDefault(); q.focus(); q.select(); }
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); open ? closePalette() : openPalette(); }
+  if(e.key === "Escape"){
+    if(open){ e.preventDefault(); closePalette(); return; }
+    if(term || active.length){
+      q.value = ""; term = ""; active = [];
+      document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      syncClear(); suggestPool = null; render();
+    }
+  }
+  if(e.key === "Tab" && open){
+    var f = [].slice.call(palette.querySelectorAll("a, input"));
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+buildNav();
+render();
+observeSections();
+new MutationObserver(observeSections).observe(views, {childList:true});
+</script>
+</body>
+</html>
